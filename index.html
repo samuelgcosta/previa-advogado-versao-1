@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Douglas Santos — Advogado Criminalista | São Paulo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --azul: #1B3A6B;
+    --azul-escuro: #0D2144;
+    --azul-claro: #EEF3FA;
+    --laranja: #D4610F;
+    --laranja-claro: #FDF0E8;
+    --cinza: #6B6B6B;
+    --cinza-claro: #F7F7F5;
+    --borda: #E2E2DC;
+    --branco: #FAFAF8;
+    --texto: #1A1A1A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--branco);
+    color: var(--texto);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(250,250,248,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 0.5px solid var(--borda);
+    padding: 0 5vw;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--azul-escuro);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-logo span {
+    color: var(--laranja);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--cinza);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--azul); }
+
+  .btn-nav {
+    background: var(--azul);
+    color: white !important;
+    padding: 8px 20px;
+    border-radius: 2px;
+    font-size: 12px !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase;
+  }
+
+  .btn-nav:hover { background: var(--azul-escuro) !important; color: white !important; }
+
+  /* SECTIONS */
+  section { padding: 96px 5vw; }
+
+  .label-section {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--laranja);
+    margin-bottom: 16px;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    line-height: 1.15;
+    color: var(--azul-escuro);
+  }
+
+  h1 { font-size: clamp(40px, 6vw, 72px); font-weight: 600; }
+  h2 { font-size: clamp(32px, 4vw, 52px); font-weight: 600; }
+  h3 { font-size: clamp(20px, 2.5vw, 28px); font-weight: 500; }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    padding-top: 120px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--laranja-claro);
+    border: 0.5px solid #E8B48A;
+    color: var(--laranja);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--laranja);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .hero-title {
+    margin-bottom: 24px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--laranja);
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--cinza);
+    max-width: 480px;
+    margin-bottom: 40px;
+    line-height: 1.8;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 48px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--laranja);
+    color: white;
+    text-decoration: none;
+    padding: 14px 28px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+
+  .btn-primary:hover { background: #B8520C; }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--azul);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border-bottom: 1px solid var(--azul);
+    padding-bottom: 2px;
+    transition: opacity 0.2s;
+  }
+
+  .btn-secondary:hover { opacity: 0.6; }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    padding-top: 32px;
+    border-top: 0.5px solid var(--borda);
+  }
+
+  .stat-item { }
+
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--azul-escuro);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--cinza);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .hero-image-col {
+    position: relative;
+  }
+
+  .hero-photo-frame {
+    position: relative;
+    background: var(--azul-claro);
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    max-height: 600px;
+  }
+
+  .hero-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: linear-gradient(160deg, #c8d8ee 0%, #dce7f3 100%);
+  }
+
+  .hero-photo-placeholder span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--azul);
+    font-style: italic;
+  }
+
+  .hero-card-overlay {
+    position: absolute;
+    bottom: 24px;
+    left: -24px;
+    background: white;
+    border: 0.5px solid var(--borda);
+    border-radius: 4px;
+    padding: 16px 20px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    min-width: 220px;
+  }
+
+  .overlay-oab {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cinza);
+    margin-bottom: 4px;
+  }
+
+  .overlay-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--azul-escuro);
+  }
+
+  .overlay-role {
+    font-size: 12px;
+    color: var(--laranja);
+    margin-top: 2px;
+  }
+
+  /* ===== AREAS ===== */
+  #areas {
+    background: var(--azul-escuro);
+    color: white;
+  }
+
+  #areas .section-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  #areas h2 { color: white; }
+
+  #areas .label-section { color: #F0A06A; }
+
+  .areas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .area-card {
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid rgba(255,255,255,0.1);
+    padding: 36px 32px;
+    transition: background 0.2s;
+    cursor: default;
+  }
+
+  .area-card:hover { background: rgba(255,255,255,0.08); }
+
+  .area-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.1);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .area-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .area-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+  }
+
+  .area-card.featured {
+    background: var(--laranja);
+    border-color: var(--laranja);
+  }
+
+  .area-card.featured .area-num { color: rgba(255,255,255,0.2); }
+  .area-card.featured .area-title { color: white; }
+  .area-card.featured .area-desc { color: rgba(255,255,255,0.8); }
+
+  /* ===== CAUSAS ===== */
+  #causas {
+    background: var(--cinza-claro);
+  }
+
+  .causas-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .causas-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: end;
+    margin-bottom: 56px;
+  }
+
+  .causas-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 0.5px solid var(--borda);
+  }
+
+  .causa-item {
+    padding: 20px 24px;
+    border-right: 0.5px solid var(--borda);
+    border-bottom: 0.5px solid var(--borda);
+    font-size: 13px;
+    color: var(--cinza);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.15s;
+  }
+
+  .causa-item:hover {
+    background: white;
+    color: var(--azul);
+  }
+
+  .causa-item::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--laranja);
+    flex-shrink: 0;
+  }
+
+  /* ===== PROCESSO ===== */
+  #processo {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .processo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 64px;
+  }
+
+  .steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 20px;
+    padding: 28px 0;
+    border-bottom: 0.5px solid var(--borda);
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--laranja);
+    line-height: 1;
+    padding-top: 4px;
+  }
+
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--azul-escuro);
+    margin-bottom: 8px;
+  }
+
+  .step-desc {
+    font-size: 14px;
+    color: var(--cinza);
+    line-height: 1.7;
+  }
+
+  .processo-aside {
+    position: sticky;
+    top: 80px;
+  }
+
+  .aviso-box {
+    background: var(--azul-escuro);
+    color: white;
+    padding: 40px;
+    border-radius: 4px;
+  }
+
+  .aviso-tag {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #F0A06A;
+    margin-bottom: 16px;
+  }
+
+  .aviso-box h3 {
+    color: white;
+    font-size: 28px;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .aviso-erros {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 24px 0;
+  }
+
+  .aviso-erros li {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .aviso-erros li::before {
+    content: '×';
+    position: absolute;
+    left: 0;
+    color: #E07050;
+    font-weight: 600;
+  }
+
+  .resposta-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 24px 0 0;
+    border-top: 0.5px solid rgba(255,255,255,0.15);
+    padding-top: 24px;
+  }
+
+  .resposta-list li {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .resposta-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #7EC8A4;
+    font-weight: 600;
+  }
+
+  /* ===== SOBRE ===== */
+  #sobre {
+    background: var(--azul-claro);
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .sobre-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 5vw;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .sobre-photo {
+    aspect-ratio: 4/5;
+    background: var(--azul);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .sobre-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .sobre-photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #1B3A6B 0%, #2E5599 100%);
+  }
+
+  .sobre-photo-placeholder span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.15);
+    font-style: italic;
+  }
+
+  .sobre-content { padding: 20px 0; }
+
+  .credentials {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 32px 0 40px;
+  }
+
+  .credential {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px;
+    background: white;
+    border: 0.5px solid var(--borda);
+    border-radius: 2px;
+  }
+
+  .cred-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--laranja-claro);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 14px;
+    color: var(--laranja);
+    font-weight: 600;
+  }
+
+  .cred-text {
+    font-size: 13px;
+    color: var(--cinza);
+    line-height: 1.5;
+  }
+
+  .cred-text strong {
+    display: block;
+    font-weight: 500;
+    color: var(--azul-escuro);
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+
+  /* ===== URGENCIA ===== */
+  #urgencia {
+    background: var(--laranja);
+    text-align: center;
+    padding: 80px 5vw;
+  }
+
+  #urgencia h2 {
+    color: white;
+    font-size: clamp(32px, 4vw, 56px);
+    margin-bottom: 16px;
+  }
+
+  #urgencia p {
+    color: rgba(255,255,255,0.85);
+    font-size: 18px;
+    max-width: 560px;
+    margin: 0 auto 40px;
+  }
+
+  .urgencia-btns {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-urgencia-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    color: var(--laranja);
+    text-decoration: none;
+    padding: 16px 32px;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 2px;
+    transition: opacity 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-urgencia-primary:hover { opacity: 0.9; }
+
+  .btn-urgencia-sec {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: white;
+    text-decoration: none;
+    padding: 16px 32px;
+    font-size: 15px;
+    font-weight: 400;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 2px;
+    transition: border-color 0.2s;
+  }
+
+  .btn-urgencia-sec:hover { border-color: white; }
+
+  /* ===== FAQ ===== */
+  #faq {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  #faq .section-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .faq-list { display: flex; flex-direction: column; }
+
+  .faq-item {
+    border-bottom: 0.5px solid var(--borda);
+  }
+
+  .faq-question {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--azul-escuro);
+    padding: 24px 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    user-select: none;
+    transition: color 0.15s;
+  }
+
+  .faq-question:hover { color: var(--laranja); }
+
+  .faq-toggle {
+    width: 24px;
+    height: 24px;
+    border: 0.5px solid var(--borda);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+    color: var(--laranja);
+    font-weight: 300;
+    transition: transform 0.2s;
+  }
+
+  .faq-item.open .faq-toggle { transform: rotate(45deg); }
+
+  .faq-answer {
+    font-size: 15px;
+    color: var(--cinza);
+    line-height: 1.8;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+  }
+
+  .faq-item.open .faq-answer {
+    max-height: 400px;
+    padding-bottom: 24px;
+  }
+
+  /* ===== CONTATO ===== */
+  #contato {
+    background: var(--cinza-claro);
+  }
+
+  .contato-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contato-form {
+    background: white;
+    border: 0.5px solid var(--borda);
+    border-radius: 4px;
+    padding: 48px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cinza);
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    border: 0.5px solid var(--borda);
+    border-radius: 2px;
+    padding: 12px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--texto);
+    background: white;
+    outline: none;
+    transition: border-color 0.15s;
+    width: 100%;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--azul);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .btn-form {
+    width: 100%;
+    background: var(--azul);
+    color: white;
+    border: none;
+    padding: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s;
+    text-transform: uppercase;
+  }
+
+  .btn-form:hover { background: var(--azul-escuro); }
+
+  .contato-info { padding-top: 8px; }
+
+  .info-titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 600;
+    color: var(--azul-escuro);
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+
+  .info-sub {
+    font-size: 15px;
+    color: var(--cinza);
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+
+  .info-items {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .info-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .info-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--azul-claro);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+    color: var(--azul);
+  }
+
+  .info-label {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cinza);
+    margin-bottom: 2px;
+  }
+
+  .info-value {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--azul-escuro);
+  }
+
+  .info-value a {
+    color: var(--azul);
+    text-decoration: none;
+  }
+
+  .info-value a:hover { text-decoration: underline; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--azul-escuro);
+    color: white;
+    padding: 48px 5vw 32px;
+  }
+
+  .footer-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 64px;
+    padding-bottom: 48px;
+    border-bottom: 0.5px solid rgba(255,255,255,0.1);
+  }
+
+  .footer-brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 12px;
+  }
+
+  .footer-brand-name span { color: var(--laranja); }
+
+  .footer-tagline {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    max-width: 280px;
+  }
+
+  .footer-oab {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.06em;
+  }
+
+  .footer-col h4 {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 20px;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-col a {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .footer-col a:hover { color: white; }
+
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 32px auto 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* WHATSAPP FLOAT */
+  .wpp-float {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .wpp-label {
+    background: white;
+    color: var(--texto);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 2px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+    white-space: nowrap;
+  }
+
+  .wpp-btn {
+    width: 52px;
+    height: 52px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    transition: transform 0.2s;
+  }
+
+  .wpp-btn:hover { transform: scale(1.08); }
+
+  .wpp-btn svg { width: 26px; height: 26px; fill: white; }
+
+  /* ===== HAMBURGER MENU ===== */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 8px;
+    background: none;
+    border: none;
+    z-index: 201;
+  }
+
+  .nav-hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--azul-escuro);
+    border-radius: 2px;
+    transition: transform 0.25s, opacity 0.25s;
+  }
+
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    top: 64px;
+    background: rgba(250,250,248,0.98);
+    backdrop-filter: blur(12px);
+    z-index: 200;
+    flex-direction: column;
+    padding: 32px 6vw;
+    gap: 0;
+  }
+
+  .mobile-menu.open { display: flex; }
+
+  .mobile-menu a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--azul-escuro);
+    text-decoration: none;
+    padding: 20px 0;
+    border-bottom: 0.5px solid var(--borda);
+    display: block;
+    transition: color 0.15s;
+  }
+
+  .mobile-menu a:hover { color: var(--laranja); }
+
+  .mobile-menu .mobile-cta {
+    margin-top: 32px;
+    background: var(--laranja);
+    color: white !important;
+    text-align: center;
+    padding: 18px !important;
+    border-radius: 2px;
+    font-size: 16px !important;
+    border-bottom: none !important;
+    letter-spacing: 0.02em;
+  }
+
+  /* ===== TABLET (max 1024px) ===== */
+  @media (max-width: 1024px) {
+    #hero {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      padding: 100px 5vw 80px;
+    }
+
+    .areas-grid { grid-template-columns: 1fr 1fr; }
+
+    .causas-list { grid-template-columns: repeat(3, 1fr); }
+
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+
+    .footer-grid > div:first-child { grid-column: 1 / -1; }
+
+    .contato-form { padding: 32px; }
+  }
+
+  /* ===== MOBILE (max 768px) ===== */
+  @media (max-width: 768px) {
+
+    /* NAV */
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+
+    /* SECTIONS - espaçamento reduzido */
+    section { padding: 64px 5vw; }
+
+    h1 { font-size: 38px; }
+    h2 { font-size: 30px; }
+
+    /* HERO */
+    #hero {
+      grid-template-columns: 1fr;
+      padding: 90px 5vw 64px;
+      gap: 40px;
+      min-height: auto;
+    }
+
+    .hero-image-col {
+      order: -1;
+      max-width: 280px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-photo-frame { aspect-ratio: 3/4; max-height: 360px; }
+
+    .hero-card-overlay { display: none; }
+
+    .hero-badge {
+      font-size: 11px;
+      padding: 5px 12px;
+    }
+
+    .hero-title { font-size: 36px; margin-bottom: 16px; }
+
+    .hero-sub { font-size: 15px; margin-bottom: 28px; }
+
+    .hero-ctas {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      justify-content: center;
+      padding: 16px 20px;
+      font-size: 15px;
+    }
+
+    .btn-secondary { align-self: center; }
+
+    .hero-stats {
+      gap: 20px;
+      padding-top: 24px;
+    }
+
+    .stat-number { font-size: 28px; }
+    .stat-label { font-size: 11px; }
+
+    /* AREAS */
+    #areas { padding: 64px 5vw; }
+
+    .areas-grid {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+
+    .area-card { padding: 28px 24px; }
+    .area-num { font-size: 32px; }
+    .area-title { font-size: 20px; }
+
+    /* CAUSAS */
+    .causas-header {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .causas-list { grid-template-columns: 1fr 1fr; }
+
+    .causa-item { padding: 14px 16px; font-size: 12px; }
+
+    /* PROCESSO */
+    #processo { padding: 64px 5vw; }
+
+    .processo-grid {
+      grid-template-columns: 1fr;
+      gap: 48px;
+      margin-top: 40px;
+    }
+
+    .processo-aside { position: static; }
+
+    .aviso-box { padding: 28px 24px; }
+    .aviso-box h3 { font-size: 22px; }
+
+    .step { padding: 20px 0; }
+    .step-num { font-size: 26px; }
+    .step-title { font-size: 18px; }
+
+    /* SOBRE */
+    #sobre { padding: 64px 0; }
+
+    .sobre-inner {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding: 0 5vw;
+    }
+
+    .sobre-photo {
+      aspect-ratio: 4/5;
+      max-width: 280px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .sobre-content { padding: 0; }
+
+    .credential { padding: 12px; }
+    .cred-text { font-size: 12px; }
+    .cred-text strong { font-size: 13px; }
+
+    /* URGENCIA */
+    #urgencia { padding: 64px 5vw; }
+    #urgencia h2 { font-size: 30px; }
+    #urgencia p { font-size: 15px; margin-bottom: 32px; }
+
+    .urgencia-btns {
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-urgencia-primary,
+    .btn-urgencia-sec {
+      width: 100%;
+      max-width: 320px;
+      justify-content: center;
+      padding: 16px 20px;
+    }
+
+    /* FAQ */
+    #faq { padding: 64px 5vw; }
+
+    .faq-question { font-size: 17px; padding: 20px 0; gap: 16px; }
+
+    /* CONTATO */
+    #contato { padding: 64px 5vw; }
+
+    .contato-inner {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    .contato-form { padding: 28px 20px; }
+
+    .form-row { grid-template-columns: 1fr; }
+
+    .info-titulo { font-size: 30px; }
+
+    /* FOOTER */
+    footer { padding: 48px 5vw 24px; }
+
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+
+    /* WHATSAPP FLOAT */
+    .wpp-label { display: none; }
+
+    .wpp-float {
+      bottom: 20px;
+      right: 20px;
+    }
+
+    .wpp-btn {
+      width: 56px;
+      height: 56px;
+    }
+  }
+
+  /* ===== MUITO PEQUENO (max 380px) ===== */
+  @media (max-width: 380px) {
+    .hero-title { font-size: 30px; }
+    .hero-badge { font-size: 10px; }
+    .causas-list { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Douglas <span>Santos</span></div>
+  <ul class="nav-links">
+    <li><a href="#areas">Atuação</a></li>
+    <li><a href="#sobre">O Advogado</a></li>
+    <li><a href="#processo">Como Funciona</a></li>
+    <li><a href="#faq">Dúvidas</a></li>
+    <li><a href="#contato" class="btn-nav">Fale Agora</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Abrir menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MENU MOBILE -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#areas" onclick="closeMenu()">Atuação</a>
+  <a href="#sobre" onclick="closeMenu()">O Advogado</a>
+  <a href="#processo" onclick="closeMenu()">Como Funciona</a>
+  <a href="#faq" onclick="closeMenu()">Dúvidas</a>
+  <a href="#contato" onclick="closeMenu()" class="mobile-cta">Fale Agora pelo WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section style="padding: 0; max-width: none;">
+<div id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Atendimento 24h &nbsp;|&nbsp; São Paulo e Todo o Brasil</div>
+    <h1 class="hero-title">Defesa criminal<br>técnica, ágil e<br><em>comprometida.</em></h1>
+    <p class="hero-sub">Especialista em Direito Penal, Penal Econômico e Compliance. Atuação estratégica em todas as fases da persecução penal — da investigação aos Tribunais Superiores.</p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/5511954195262" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.123 1.528 5.855L.057 23.885l6.18-1.448A11.934 11.934 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.867 0-3.618-.487-5.133-1.337l-.369-.214-3.67.861.877-3.586-.235-.381A9.95 9.95 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Fale agora pelo WhatsApp
+      </a>
+      <a href="#sobre" class="btn-secondary">Conheça o advogado →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-number">+6</span>
+        <span class="stat-label">Anos de atuação</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">24h</span>
+        <span class="stat-label">Plantão de urgência</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">Brasil</span>
+        <span class="stat-label">Atendimento online</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-image-col">
+    <div class="hero-photo-frame">
+      <div class="hero-photo-placeholder">
+        <!-- Substituir por: <img src="foto-douglas.jpg" alt="Advogado Douglas Santos"> -->
+        <span>DS</span>
+        <span style="font-size:13px; color: rgba(27,58,107,0.5); font-style: normal; letter-spacing: 0.08em; text-transform: uppercase;">Foto do advogado</span>
+      </div>
+    </div>
+    <div class="hero-card-overlay">
+      <div class="overlay-oab">OAB/SP 438.577</div>
+      <div class="overlay-name">Douglas Santos</div>
+      <div class="overlay-role">Advogado Criminalista · FGV · IBCCRIM</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- AREAS DE ATUAÇÃO -->
+<section id="areas">
+  <div class="section-header">
+    <div class="label-section">Especialidades</div>
+    <h2>Três frentes de atuação,<br>uma defesa completa.</h2>
+  </div>
+  <div class="areas-grid">
+    <div class="area-card">
+      <div class="area-num">01</div>
+      <div class="area-title">Direito e Processo Penal</div>
+      <div class="area-desc">Defesa técnica de acusados e assistência à vítima em todas as fases — da investigação policial aos Tribunais Superiores. Habeas corpus, audiências de custódia, prisão preventiva e execução penal.</div>
+    </div>
+    <div class="area-card featured">
+      <div class="area-num">02</div>
+      <div class="area-title">Direito Penal Econômico</div>
+      <div class="area-desc">Atuação especializada em crimes financeiros, tributários, licitatórios, ambientais, falimentares, lavagem de dinheiro e delitos contra a administração pública.</div>
+    </div>
+    <div class="area-card">
+      <div class="area-num">03</div>
+      <div class="area-title">Compliance Criminal</div>
+      <div class="area-desc">Assessoria preventiva para empresas e executivos. Avaliação de riscos, estruturação de programas de integridade e defesa em processos administrativos e sancionatórios.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CAUSAS -->
+<section id="causas">
+  <div class="causas-inner">
+    <div class="causas-header">
+      <div>
+        <div class="label-section">Casos Atendidos</div>
+        <h2>Causas em que<br>atuamos.</h2>
+      </div>
+      <p style="color: var(--cinza); font-size: 15px; line-height: 1.8;">Do crime comum ao penal econômico, do flagrante aos Tribunais Superiores — representamos clientes com a mesma seriedade e comprometimento em cada fase.</p>
+    </div>
+
+    <div class="causas-list">
+      <div class="causa-item">Prisão em Flagrante (24h)</div>
+      <div class="causa-item">Habeas Corpus</div>
+      <div class="causa-item">Audiência de Custódia</div>
+      <div class="causa-item">Crimes Tributários</div>
+      <div class="causa-item">Lavagem de Dinheiro</div>
+      <div class="causa-item">Crimes Financeiros</div>
+      <div class="causa-item">Crimes Licitatórios</div>
+      <div class="causa-item">Crimes Ambientais</div>
+      <div class="causa-item">Crimes Falimentares</div>
+      <div class="causa-item">Crimes contra a Administração</div>
+      <div class="causa-item">Furto e Roubo</div>
+      <div class="causa-item">Estelionato</div>
+      <div class="causa-item">Tráfico de Drogas</div>
+      <div class="causa-item">Crimes contra Honra</div>
+      <div class="causa-item">Execução Penal</div>
+      <div class="causa-item">Recursos e Revisão Criminal</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO DE TRABALHO -->
+<section id="processo" style="max-width: none; padding-left: 5vw; padding-right: 5vw;">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div class="label-section">Como Trabalhamos</div>
+    <h2 style="max-width: 560px;">Do primeiro contato<br>à resolução do caso.</h2>
+  </div>
+
+  <div class="processo-grid" style="max-width: 1100px; margin: 0 auto;">
+    <div class="steps-list">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div>
+          <div class="step-title">Contato inicial e avaliação</div>
+          <div class="step-desc">Entre em contato pelo WhatsApp. A primeira resposta acontece em até 10 minutos. Realizamos uma triagem imediata para entender a urgência e os detalhes do seu caso — sem custo.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div>
+          <div class="step-title">Consulta e análise aprofundada</div>
+          <div class="step-desc">Analisamos integralmente os fatos, documentos e provas disponíveis. A consulta inicial é gratuita — porque nenhuma decisão de defesa deve ser tomada sem informação adequada.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div>
+          <div class="step-title">Elaboração da estratégia</div>
+          <div class="step-desc">Construímos a linha de defesa mais adequada ao caso concreto: cautelares, nulidades, teses de absolvição, habeas corpus ou compliance preventivo. Cada caso é único.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div>
+          <div class="step-title">Atuação nas instâncias</div>
+          <div class="step-desc">Representamos o cliente em delegacias, audiências, tribunais e inquéritos com presença técnica e eficiência. Atendemos de São Paulo a todo o Brasil.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">05</div>
+        <div>
+          <div class="step-title">Acompanhamento e relatórios</div>
+          <div class="step-desc">O cliente é mantido informado por meio de relatórios periódicos. Sem surpresas, sem burocracia — comunicação clara em todas as fases do processo.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="processo-aside">
+      <div class="aviso-box">
+        <div class="aviso-tag">⚠ Atenção</div>
+        <h3>Os erros que agravam sua situação perante a Justiça.</h3>
+        <ul class="aviso-erros">
+          <li>Escolher advogado apenas pelo preço — o barato costuma custar mais caro ao final</li>
+          <li>Acreditar que o processo "se resolve sozinho" — omissão nas primeiras horas é irreversível</li>
+          <li>Achar que qualquer advogado serve para um caso penal — especialidade faz toda a diferença</li>
+          <li>Falar demais com a polícia sem orientação jurídica prévia</li>
+        </ul>
+
+        <ul class="resposta-list">
+          <li>Defesa especializada desde o primeiro ato</li>
+          <li>Presença imediata em casos de flagrante</li>
+          <li>Atuação técnica e personalizada em cada fase</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="sobre-inner">
+    <div class="sobre-photo">
+      <div class="sobre-photo-placeholder">
+        <!-- Substituir por: <img src="foto-sobre.jpg" alt="Douglas Santos"> -->
+        <span>DS</span>
+      </div>
+    </div>
+
+    <div class="sobre-content">
+      <div class="label-section">O Advogado</div>
+      <h2 style="margin-bottom: 20px;">Douglas Santos.</h2>
+      <p style="font-size: 16px; color: var(--cinza); line-height: 1.85; margin-bottom: 8px;">Advogado criminalista com formação sólida e atuação focada em Direito Penal, Penal Econômico e Compliance. Atende presencialmente em São Paulo e presta assessoria para clientes em todo o Brasil.</p>
+
+      <div class="credentials">
+        <div class="credential">
+          <div class="cred-icon">🎓</div>
+          <div class="cred-text">
+            <strong>Graduado em Direito — UNIP</strong>
+            Universidade Paulista, São Paulo
+          </div>
+        </div>
+        <div class="credential">
+          <div class="cred-icon">⚖</div>
+          <div class="cred-text">
+            <strong>Especialista em Direito Penal Econômico — FGV</strong>
+            Fundação Getulio Vargas
+          </div>
+        </div>
+        <div class="credential">
+          <div class="cred-icon">📋</div>
+          <div class="cred-text">
+            <strong>Especialista em Compliance — PUC-RS</strong>
+            Pontifícia Universidade Católica do Rio Grande do Sul
+          </div>
+        </div>
+        <div class="credential">
+          <div class="cred-icon">🔬</div>
+          <div class="cred-text">
+            <strong>Mestrando em Direito Penal Econômico — IDP</strong>
+            Instituto Brasiliense de Direito Público, Brasília
+          </div>
+        </div>
+        <div class="credential">
+          <div class="cred-icon">🌍</div>
+          <div class="cred-text">
+            <strong>Extensão em Direito Penal Econômico e Processual — Universidade de Coimbra / IBCCRIM</strong>
+            Portugal
+          </div>
+        </div>
+        <div class="credential">
+          <div class="cred-icon">🏛</div>
+          <div class="cred-text">
+            <strong>Membro da Comissão de Compliance da OAB/SP</strong>
+            Instituto Brasileiro de Ciências Criminais — IBCCRIM
+          </div>
+        </div>
+      </div>
+
+      <a href="https://wa.me/5511954195262" class="btn-primary">
+        Fale com o Dr. Douglas →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- URGÊNCIA CTA -->
+<section id="urgencia">
+  <h2>Preso em flagrante?<br>Cada minuto conta.</h2>
+  <p>Nas primeiras horas após uma prisão, as decisões tomadas definem o rumo de todo o processo. Não enfrente isso sem orientação especializada.</p>
+  <div class="urgencia-btns">
+    <a href="https://wa.me/5511954195262" class="btn-urgencia-primary">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#D4610F"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.123 1.528 5.855L.057 23.885l6.18-1.448A11.934 11.934 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.867 0-3.618-.487-5.133-1.337l-.369-.214-3.67.861.877-3.586-.235-.381A9.95 9.95 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Atendimento de emergência — WhatsApp
+    </a>
+    <a href="tel:11954195262" class="btn-urgencia-sec">
+      (11) 95419-5262
+    </a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-header">
+    <div class="label-section">Tire Suas Dúvidas</div>
+    <h2>Perguntas frequentes.</h2>
+  </div>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Posso ser preso? Qual o risco real no meu caso?
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">O risco de prisão depende de uma série de fatores: natureza do crime, existência de flagrante, antecedentes, possibilidade de fuga ou influência no processo. Cada caso é diferente — e por isso a avaliação técnica imediata é fundamental. Só um advogado especialista pode analisar sua situação real e indicar os riscos concretos. Entre em contato para uma avaliação sigilosa.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Quanto custa contratar um advogado criminalista?
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">Os honorários variam conforme a complexidade do caso, as instâncias envolvidas e o volume de trabalho necessário. O maior erro é escolher advogado pelo menor preço — em Direito Penal, a consequência de uma defesa técnica inadequada pode ser a liberdade do cliente. A consulta inicial é gratuita e, após entender seu caso, apresentamos uma proposta honesta e detalhada.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Quanto tempo dura um processo criminal?
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">Varia significativamente: processos de competência do Juizado Especial Criminal podem ser resolvidos em meses, enquanto casos de crime organizado, corrupção ou lavagem de dinheiro podem tramitar por anos nas diversas instâncias. O importante é que uma defesa técnica bem conduzida pode acelerar decisões favoráveis e evitar prisões preventivas desnecessárias ao longo do caminho.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        O sigilo das informações que compartilho é garantido?
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">Sim. O sigilo profissional entre advogado e cliente é um direito fundamental e um dever ético absoluto, garantido pelo Estatuto da OAB e pelo Código de Ética Profissional. Tudo o que você compartilhar conosco — por WhatsApp, email ou presencialmente — é completamente sigiloso e nunca poderá ser usado contra você.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Você atende em todo o Brasil ou apenas em São Paulo?
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">Atuamos presencialmente em São Paulo e região. Para clientes de outros estados, realizamos o atendimento de forma online com a mesma qualidade técnica. Dependendo do caso, podemos nos deslocar ou indicar um advogado correspondente de confiança na sua cidade para os atos presenciais.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        O que é Compliance Criminal e por que minha empresa precisa?
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">Compliance Criminal é um conjunto de mecanismos preventivos que protege empresas e seus executivos de responsabilização penal decorrente de irregularidades internas. Com o aumento da fiscalização de crimes tributários, licitatórios e financeiros, ter um programa de integridade ativo reduz drasticamente o risco de investigações, acordos de leniência e responsabilização pessoal de gestores.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="contato-inner">
+    <div class="contato-form">
+      <div class="label-section" style="margin-bottom: 8px;">Fale Conosco</div>
+      <h3 style="font-size: 28px; margin-bottom: 32px;">Consulta inicial<br>gratuita e sigilosa.</h3>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nome</label>
+          <input type="text" placeholder="Seu nome completo">
+        </div>
+        <div class="form-group">
+          <label>Telefone / WhatsApp</label>
+          <input type="tel" placeholder="(11) 99999-9999">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>E-mail</label>
+        <input type="email" placeholder="seu@email.com">
+      </div>
+
+      <div class="form-group">
+        <label>Assunto</label>
+        <select>
+          <option value="">Selecione a área</option>
+          <option>Prisão em Flagrante (Urgência)</option>
+          <option>Direito Penal — Crime Comum</option>
+          <option>Direito Penal Econômico</option>
+          <option>Compliance Criminal</option>
+          <option>Habeas Corpus</option>
+          <option>Outro</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Descreva brevemente o caso (opcional)</label>
+        <textarea placeholder="Conte o que está acontecendo. Tudo é sigiloso."></textarea>
+      </div>
+
+      <button class="btn-form" onclick="window.open('https://wa.me/5511954195262')">Enviar mensagem pelo WhatsApp</button>
+    </div>
+
+    <div class="contato-info">
+      <div class="info-titulo">Entre em<br>contato.</div>
+      <p class="info-sub">Respondemos em até 10 minutos. Para urgências como prisão em flagrante, o atendimento é imediato, 24 horas por dia.</p>
+
+      <div class="info-items">
+        <div class="info-item">
+          <div class="info-icon">📱</div>
+          <div>
+            <div class="info-label">WhatsApp</div>
+            <div class="info-value"><a href="https://wa.me/5511954195262">(11) 95419-5262</a></div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">✉</div>
+          <div>
+            <div class="info-label">E-mail</div>
+            <div class="info-value"><a href="mailto:santos_douglas@outlook.com">santos_douglas@outlook.com</a></div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">Escritório em São Paulo</div>
+            <div class="info-value">Av. Diederichsen, 1.100, Conj. 55<br>Vila Guarani — São Paulo/SP</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🕐</div>
+          <div>
+            <div class="info-label">Urgências</div>
+            <div class="info-value">Plantão 24h — Flagrante e Habeas Corpus</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📸</div>
+          <div>
+            <div class="info-label">Instagram</div>
+            <div class="info-value"><a href="https://instagram.com/dsadv" target="_blank">@dsadv</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">Douglas <span>Santos</span></div>
+      <div class="footer-tagline">Advocacia criminal com atuação técnica, ágil e comprometida. Especialista em Direito Penal, Penal Econômico e Compliance.</div>
+      <div class="footer-oab">OAB/SP 438.577</div>
+    </div>
+    <div class="footer-col">
+      <h4>Atuação</h4>
+      <ul>
+        <li><a href="#areas">Direito e Processo Penal</a></li>
+        <li><a href="#areas">Direito Penal Econômico</a></li>
+        <li><a href="#areas">Compliance Criminal</a></li>
+        <li><a href="#causas">Casos Atendidos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <ul>
+        <li><a href="https://wa.me/5511954195262">(11) 95419-5262</a></li>
+        <li><a href="mailto:santos_douglas@outlook.com">santos_douglas@outlook.com</a></li>
+        <li><a href="#">Av. Diederichsen, 1.100 — SP</a></li>
+        <li><a href="https://instagram.com/dsadv" target="_blank">@dsadv</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Douglas Santos Advocacia — Todos os direitos reservados.</span>
+    <span>OAB/SP 438.577</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wpp-float">
+  <div class="wpp-label">Fale agora — resposta em 10 min</div>
+  <a href="https://wa.me/5511954195262" class="wpp-btn" target="_blank" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.123 1.528 5.855L.057 23.885l6.18-1.448A11.934 11.934 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.867 0-3.618-.487-5.133-1.337l-.369-.214-3.67.861.877-3.586-.235-.381A9.95 9.95 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+  </a>
+</div>
+
+<script>
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// Sticky nav scroll effect
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  nav.style.borderBottomColor = window.scrollY > 10 ? '#E2E2DC' : 'transparent';
+});
+
+// Hamburger menu
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+hamburger.addEventListener('click', () => {
+  const isOpen = mobileMenu.classList.contains('open');
+  if (isOpen) {
+    mobileMenu.classList.remove('open');
+    hamburger.classList.remove('open');
+    document.body.style.overflow = '';
+  } else {
+    mobileMenu.classList.add('open');
+    hamburger.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+});
+
+function closeMenu() {
+  mobileMenu.classList.remove('open');
+  hamburger.classList.remove('open');
+  document.body.style.overflow = '';
+}
+</script>
+
+</body>
+</html>
